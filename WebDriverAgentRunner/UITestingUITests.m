@@ -15,6 +15,14 @@
 #import <WebDriverAgentLib/FBWebServer.h>
 #import <WebDriverAgentLib/XCTestCase.h>
 
+@implementation NSObject (Xcode15Fix)
+- (void)_XCT_exchangeProtocolVersion:(unsigned long long)version reply:(void (^)(unsigned long long))reply {
+    if (reply) {
+        reply(version);
+    }
+}
+@end
+
 @interface UITestingUITests : FBFailureProofTestCase <FBWebServerDelegate>
 @end
 
